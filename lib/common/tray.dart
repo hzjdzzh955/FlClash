@@ -165,10 +165,8 @@ class AppTray implements TrayPort {
     return [
       showItem,
       TrayMenuCheckbox(
-        label: trayState.isStart
-            ? appLocalizations.stop
-            : appLocalizations.start,
-        checked: false,
+        label: '运行',
+        checked: trayState.isStart,
         detail: shortcut(HotAction.start),
         onSelected: commonAction.toggleRunning,
       ),
