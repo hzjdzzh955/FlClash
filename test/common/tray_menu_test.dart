@@ -214,7 +214,8 @@ void main() {
     final labels = _labels(showCall());
     final l10n = currentAppLocalizations;
     expect(labels, contains(l10n.show));
-    expect(labels, contains(l10n.start));
+    expect(labels, contains('运行'));
+    expect(_item(showCall(), '运行')['checked'], isFalse);
     expect(labels, contains(l10n.autoLaunch));
     expect(labels, contains(l10n.copyEnvVar));
     expect(labels, contains(l10n.exit));
@@ -227,7 +228,8 @@ void main() {
 
     final labels = _labels(showCall());
     final l10n = currentAppLocalizations;
-    expect(labels, contains(l10n.stop), reason: 'start flips to stop');
+    expect(labels, contains('运行'));
+    expect(_item(showCall(), '运行')['checked'], isTrue);
     expect(labels, contains(l10n.tun));
     expect(labels, contains(l10n.systemProxy));
   });
@@ -238,7 +240,7 @@ void main() {
 
       final labels = _labels(showCall());
       final l10n = currentAppLocalizations;
-      expect(labels, contains(l10n.stop));
+      expect(labels, contains('运行'));
       expect(labels, contains(l10n.tun));
       expect(labels, contains(l10n.systemProxy));
       expect(labels, contains(l10n.copyEnvVar));
